@@ -183,7 +183,7 @@ td:first-child{font:600 22px "Cormorant Garamond",serif;color:var(--gold2)}
 .steps h3{margin:10px 0 6px}
 .steps p{color:var(--muted)}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.bag{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(360px,calc(100vw - 32px));background:#100d09;border:1px solid var(--gold);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:16px 18px}
+.bag{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:30;width:min(360px,calc(100vw - 32px));background:#100d09;border:1px solid var(--gold);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:16px 18px}
 .bag h3{font-size:22px;display:flex;justify-content:space-between;align-items:center}
 .bag h3 button{background:none;border:0;color:#b5a789;font:14px Jost,sans-serif;cursor:pointer;min-height:36px}
 .bag ul{list-style:none;margin:10px 0;padding:0;max-height:180px;overflow:auto;font-size:15px}
@@ -203,6 +203,59 @@ td:first-child{font:600 22px "Cormorant Garamond",serif;color:var(--gold2)}
 footer{border-top:1px solid rgba(201,164,92,.2);font-size:14px;color:#9d917a}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+
+/* ============ BOTÓN FLOTANTE DE WHATSAPP ============ */
+.wa-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  right:calc(24px + env(safe-area-inset-right,0px));
+  z-index:40;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#25D366;
+  box-shadow:0 6px 20px rgba(37,211,102,.5), 0 4px 12px rgba(0,0,0,.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:transform .25s, box-shadow .25s;
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+.wa-float:hover{
+  transform:scale(1.1);
+  box-shadow:0 8px 28px rgba(37,211,102,.7), 0 6px 16px rgba(0,0,0,.35);
+  animation:none;
+}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.5), 0 4px 12px rgba(0,0,0,.3), 0 0 0 0 rgba(37,211,102,.7)}
+  50%{box-shadow:0 6px 20px rgba(37,211,102,.5), 0 4px 12px rgba(0,0,0,.3), 0 0 0 14px rgba(37,211,102,0)}
+}
+@media(prefers-reduced-motion:reduce){.wa-float{animation:none}}
+
+/* Tooltip con mensaje al lado (solo desktop) */
+.wa-float::before{
+  content:"¿Te ayudamos? Escríbenos";
+  position:absolute;
+  right:calc(100% + 14px);
+  top:50%;
+  transform:translateY(-50%);
+  background:#100d09;
+  color:#f3e9d3;
+  font:500 13px Jost,sans-serif;
+  padding:8px 14px;
+  border-radius:8px;
+  white-space:nowrap;
+  border:1px solid var(--line);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.wa-float:hover::before{opacity:1}
+@media(max-width:600px){.wa-float::before{display:none}}
 </style>
 </head>
 <body>
@@ -226,7 +279,7 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
         <div><small>Promo de lanzamiento</small>Cadena + dije desde <b>$599.900</b></div>
       </div>
       <div class="cta">
-        <a class="btn solid" href="https://wa.me/573145296891?text=Hola%20Sant'Angelo%2C%20quiero%20info%20de%20la%20promo%20cadena%20%2B%20dije" target="_blank" rel="noopener">
+        <a class="btn solid" href="https://wa.me/573145296891?text=Hola%2C%20quiero%20ver%20la%20colecci%C3%B3n%20de%20Sant'Angelo" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
           Pedir por WhatsApp</a>
         <a class="btn ghost" href="#coleccion">Ver colección</a>
@@ -321,6 +374,11 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
   <div class="sum"><span>Total estimado</span><b id="bagSum"></b></div>
   <a class="btn solid" id="bagSend" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
 </aside>
+
+<!-- ============ BOTÓN FLOTANTE DE WHATSAPP (verde, abajo derecha) ============ -->
+<a class="wa-float" href="https://wa.me/573145296891?text=Hola%2C%20quiero%20ver%20la%20colecci%C3%B3n%20de%20Sant'Angelo" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.001 2.667C8.636 2.667 2.668 8.635 2.668 16c0 2.35.615 4.636 1.78 6.656L2.668 29.333l6.84-1.773a13.267 13.267 0 0 0 6.493 1.683h.005c7.361 0 13.33-5.968 13.333-13.333.001-3.561-1.384-6.909-3.901-9.428A13.237 13.237 0 0 0 16.001 2.667Zm0 24.44h-.004a11.082 11.082 0 0 1-5.645-1.546l-.405-.24-4.199 1.088 1.12-4.093-.263-.42a11.08 11.08 0 0 1-1.699-5.896c0-6.123 4.985-11.107 11.108-11.107a11.03 11.03 0 0 1 7.85 3.256 11.03 11.03 0 0 1 3.252 7.859c-.003 6.124-4.988 11.1-11.115 11.1Zm6.093-8.316c-.333-.167-1.976-.976-2.283-1.088-.306-.112-.529-.167-.751.167-.223.334-.863 1.088-1.058 1.311-.195.223-.39.25-.724.084-.333-.167-1.407-.519-2.681-1.653-.99-.882-1.66-1.971-1.854-2.305-.195-.334-.021-.514.146-.681.15-.149.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.417-.028-.585-.084-.167-.751-1.81-1.03-2.478-.271-.653-.547-.564-.751-.574-.195-.01-.418-.012-.64-.012a1.23 1.23 0 0 0-.89.418c-.306.334-1.169 1.142-1.169 2.785 0 1.643 1.197 3.231 1.363 3.454.167.223 2.356 3.598 5.707 5.044.798.344 1.42.55 1.905.704.801.255 1.53.219 2.107.133.642-.096 1.977-.808 2.255-1.588.278-.78.278-1.449.195-1.588-.083-.14-.306-.223-.64-.39Z"/></svg>
+</a>
 
 <script>
 {
