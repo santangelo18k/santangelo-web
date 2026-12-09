@@ -531,8 +531,8 @@ pg.innerHTML=promos.map(p=>{
     :p.from?`<div class="pv"><div class="pline"><b>Desde ${cop(p.from)}</b></div></div>`
     :`<div class="pv"><span class="pask">Pregunta por su precio</span></div>`;
   return `<article class="pcard">
-    <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/promo/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(p.n).padStart(2,'0')}</span>${p.off||top?`<span class="poff">${p.off||'-'+top+'%'}</span>`:''}</button>
-    ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,k)=>`<button type="button" class="${k?'':'on'}" data-sw="${im}" aria-label="Ver foto ${k+1}"><img src="img/promo/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
+    <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(p.n).padStart(2,'0')}</span>${p.off||top?`<span class="poff">${p.off||'-'+top+'%'}</span>`:''}</button>
+    ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,k)=>`<button type="button" class="${k?'':'on'}" data-sw="${im}" aria-label="Ver foto ${k+1}"><img src="img/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
     <div class="ptx"><h3>${p.name}</h3><p>${p.desc}</p>
     ${p.list?`<details><summary>Ver los ${p.list.length} modelos</summary><ol>${p.list.map(x=>`<li${x==='AGOTADO'?' class="out"':''}>${x==='AGOTADO'?'Agotado':x}</li>`).join('')}</ol></details>`:''}
     ${price}
@@ -541,9 +541,9 @@ pg.innerHTML=promos.map(p=>{
 }).join('');
 pg.addEventListener('click',e=>{
   const sw=e.target.closest('[data-sw]');
-  if(sw){const c=sw.closest('.pcard'),ph=c.querySelector('.pph');ph.dataset.lb=sw.dataset.sw;ph.querySelector('img').src=`img/promo/${sw.dataset.sw}.jpg`;c.querySelectorAll('[data-sw]').forEach(b=>b.classList.toggle('on',b===sw));return}
+  if(sw){const c=sw.closest('.pcard'),ph=c.querySelector('.pph');ph.dataset.lb=sw.dataset.sw;ph.querySelector('img').src=`img/${sw.dataset.sw}.jpg`;c.querySelectorAll('[data-sw]').forEach(b=>b.classList.toggle('on',b===sw));return}
   const ph=e.target.closest('[data-lb]');
-  if(ph){lbImg.src=`img/promo/${ph.dataset.lb}.jpg`;lbImg.alt=ph.dataset.name;lbCap.textContent=ph.dataset.name;lb.classList.add('open');document.body.style.overflow='hidden'}
+  if(ph){lbImg.src=`img/${ph.dataset.lb}.jpg`;lbImg.alt=ph.dataset.name;lbCap.textContent=ph.dataset.name;lb.classList.add('open');document.body.style.overflow='hidden'}
 });
 
 const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow=''};
