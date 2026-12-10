@@ -302,19 +302,41 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
+@media(max-width:600px){.xmas-bar{flex-wrap:nowrap;font-size:13px;padding:7px 12px;gap:8px}.xb-long{display:none}}
+/* ============ ORO QUE CONSERVA SU VALOR ============ */
+.value{background:radial-gradient(ellipse at 20% 30%,#1d160c 0%,var(--black) 65%);border-top:1px solid rgba(201,164,92,.15)}
+.value .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.vfig{position:relative}
+.vfig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.stamp{position:absolute;right:-14px;bottom:28px;background:#0e0c0a;border:1px solid var(--gold);border-radius:16px;padding:16px 20px;box-shadow:0 12px 30px rgba(0,0,0,.5);min-width:200px}
+.stamp b{display:block;font:600 44px/1 Cinzel,serif;color:var(--gold2)}
+.stamp span{display:block;font-size:13px;color:#b5a789;margin:4px 0 10px}
+.meter{height:8px;border-radius:99px;background:rgba(201,164,92,.18);overflow:hidden}
+.meter i{display:block;width:75%;height:100%;background:linear-gradient(90deg,#b88d40,#e9d29a)}
+.meter-l{display:flex;justify-content:space-between;font-size:12px;color:#9d917a;margin-top:6px}
+.value h2{color:#f7eedb}
+.value .lead{color:#d6c9ae;margin-top:14px}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:30px}
+.vlist div{border-top:1px solid rgba(201,164,92,.3);padding-top:14px}
+.vlist h3{font-size:22px;color:var(--gold2);margin-bottom:6px}
+.vlist p{color:#b5a789;font-size:15px}
+.value .note{margin-top:22px;font-size:14px;color:#8f846f}
+@media(max-width:820px){.value .wrap{grid-template-columns:minmax(0,1fr)}.vfig{max-width:440px}.stamp{right:12px}}
+@media(max-width:520px){.vlist{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="xmas">
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <header>
-  <div class="xmas-bar"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg><span><b>Navidad Sant'Angelo</b> · Regala oro 18K con garantía de por vida</span><a href="#promociones">Ver regalos</a></div>
+  <div class="xmas-bar"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg><span><b>Navidad Sant'Angelo</b><span class="xb-long"> · Regala oro 18K con garantía de por vida</span></span><a href="#promociones">Ver regalos</a></div>
   <div class="nav">
     <a class="brand" href="#inicio"><img src="img/mark.jpg" alt="Sant'Angelo logo">Sant'Angelo</a>
     <nav>
       <a href="#promociones">Promociones</a>
       <a href="#coleccion">Colección</a>
       <a href="#sanbenito">San Benito</a>
+      <a href="#valor">El oro</a>
       <a href="#comprar">Cómo comprar</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -392,6 +414,27 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
   </div>
 </section>
 
+
+<section class="band value" id="valor">
+  <div class="wrap">
+    <div class="vfig">
+      <img src="img/p21.jpg" alt="Anillo San Miguel Arcángel en oro 18K macizo" loading="lazy">
+      <div class="stamp"><b>750</b><span>milésimas de oro puro en cada pieza 18K</span><div class="meter"><i></i></div><div class="meter-l"><span>Oro 75%</span><span>Aleación 25%</span></div></div>
+    </div>
+    <div>
+      <h2>Oro que conserva su valor</h2>
+      <p class="lead">Una joya en oro 18K no es solo un accesorio. Es un bien que te acompaña toda la vida y que puedes heredar a los tuyos.</p>
+      <div class="vlist">
+        <div><h3>75% oro puro</h3><p>El oro 18K tiene 750 partes de oro por cada 1.000. Por eso se marca como "750".</p></div>
+        <div><h3>Su valor está en el material</h3><p>A diferencia de la bisutería, el oro conserva su valor como metal: se puede vender, empeñar o reformar en una pieza nueva.</p></div>
+        <div><h3>No se oxida ni se destiñe</h3><p>Con un cuidado básico, tu joya brilla igual hoy que dentro de muchos años.</p></div>
+        <div><h3>Sabes lo que compras</h3><p>Te informamos el peso en gramos de cada pieza, y tu joya incluye certificado de garantía de por vida.</p></div>
+      </div>
+      <a class="btn solid" style="margin-top:30px" href="https://wa.me/573145296891?text=Hola%20Sant'Angelo%2C%20quiero%20asesor%C3%ADa%20para%20comprar%20una%20joya%20en%20oro%2018K" target="_blank" rel="noopener">Pide asesoría por WhatsApp</a>
+      <p class="note">El precio del oro varía según el mercado internacional.</p>
+    </div>
+  </div>
+</section>
 
 <section class="band how3" id="comprar">
   <div class="wrap">
