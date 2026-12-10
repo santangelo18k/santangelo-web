@@ -6,12 +6,12 @@
 
 <!-- ✏️ EDICIÓN RÁPIDA:
      WhatsApp: busca "573145296891"
-     Precios: busca el número del precio y cámbialo  -->
+     Productos: busca "const promos" en el script  -->
 
 <title>Sant'Angelo Joyería 18K — Oro 18 Kilates en Pasto, Nariño</title>
 
 <meta name="description" content="Sant'Angelo Joyería 18K en Pasto, Nariño. Cadenas, dijes, topos, anillos y pulseras en oro 18 kilates nacional e italiano. Garantía de por vida.">
-<meta name="keywords" content="joyería Pasto, oro 18k, cadenas de oro, joyería Nariño, Sant'Angelo, pulseras San Benito, anillos oro, topos esmeralda, balinería">
+<meta name="keywords" content="joyería Pasto, oro 18k, cadenas de oro, joyería Nariño, Sant'Angelo, pulseras San Benito, anillos oro, topos de oro, regalos de Navidad">
 <meta name="author" content="Sant'Angelo Joyería 18K">
 <meta name="robots" content="index, follow">
 <meta name="geo.region" content="CO-NAR">
@@ -39,7 +39,7 @@
   "@type": "JewelryStore",
   "name": "Sant'Angelo Joyería 18K",
   "image": "https://santangelo18k.com/img/logo.jpg",
-  "description": "Joyería especializada en oro 18 kilates nacional e italiano. Cadenas, dijes, topos, anillos, pulseras y balinería con garantía de por vida.",
+  "description": "Joyería especializada en oro 18 kilates nacional e italiano. Cadenas, dijes, topos, anillos y pulseras con garantía de por vida.",
   "url": "https://santangelo18k.com",
   "telephone": "+573145296891",
   "address": {"@type": "PostalAddress","addressLocality": "Pasto","addressRegion": "Nariño","addressCountry": "CO"},
@@ -99,7 +99,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .offer{margin-top:28px;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;gap:18px;align-items:center;background:rgba(201,164,92,.06)}
 .offer img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
 .offer small{display:block;color:var(--gold);font-size:14px}
-.offer b{font:600 28px "Cormorant Garamond",serif;color:#fff;white-space:nowrap}
+.offer b{font:600 28px "Cormorant Garamond",serif;color:#fff;white-space:nowrap;display:block}
+.offer-sub{display:block;font-size:14px;color:#b5a789;margin-top:2px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 @media(max-width:760px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -166,7 +167,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .pask{font:600 22px "Cormorant Garamond",serif;color:var(--gold2)}
 .pcta{margin-top:auto;padding-top:6px}
 .pcta .btn{width:100%;justify-content:center;min-height:44px;font-size:15px}
-.pcard.soldnote .ptx ol li.out{color:#6f6656;text-decoration:line-through}
+.ptx ol li.out{color:#6f6656;text-decoration:line-through}
+.pops{display:flex;flex-wrap:wrap;gap:6px}
+.pops span{font-size:13px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 
 /* ============ GALERÍA INSTAGRAM ============ */
 .cat{background:linear-gradient(180deg,var(--black) 0%,#0a0806 100%)}
@@ -190,7 +193,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .ig-card.feature{grid-column:span 2;aspect-ratio:2/1}
 @media(max-width:480px){.ig-card.feature{grid-column:span 2;aspect-ratio:2/1.2}}
 
-/* ============ SECCIÓN DE PRECIOS PULSERAS SAN BENITO ============ */
+/* ============ SECCIÓN PULSERAS SAN BENITO ============ */
 .chains{background:var(--velvet);border-top:1px solid rgba(201,164,92,.15)}
 .chains .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .chains img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -291,17 +294,27 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 .lb-close{position:fixed;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
 .lb-close:hover{background:rgba(255,255,255,.2)}
 .lb-caption{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.6);padding:10px 20px;border-radius:999px;backdrop-filter:blur(10px);font-size:14px}
+/* ============ NAVIDAD (se oculta sola desde el 7 de enero) ============ */
+.xmas-bar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(5vw,16px);background:linear-gradient(90deg,#3b0a0e,#6b1219 50%,#3b0a0e);color:#f7eedb;font-size:14px;text-align:center;border-bottom:1px solid rgba(201,164,92,.35)}
+.xmas-bar b{color:var(--gold2);font-weight:500}
+.xmas-bar a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.xmas-bar svg{width:16px;height:16px;fill:var(--gold2);flex:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
-<body>
+<body class="xmas">
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header>
+  <div class="xmas-bar"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg><span><b>Navidad Sant'Angelo</b> · Regala oro 18K con garantía de por vida</span><a href="#promociones">Ver regalos</a></div>
   <div class="nav">
     <a class="brand" href="#inicio"><img src="img/mark.jpg" alt="Sant'Angelo logo">Sant'Angelo</a>
     <nav>
       <a href="#promociones">Promociones</a>
       <a href="#coleccion">Colección</a>
-      <a href="#balineria">Balinería</a>
+      <a href="#sanbenito">San Benito</a>
       <a href="#comprar">Cómo comprar</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -316,8 +329,8 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
       <h1>Lujo en tus manos, en oro de <span class="gold">18 kilates</span></h1>
       <p class="lead">Cadenas, dijes, topos, anillos y pulseras en oro 18K nacional e italiano. Joyería de Pasto con garantía de por vida.</p>
       <div class="offer">
-        <img src="img/teddy.jpg" alt="Cadena con dije de osito en oro 18K">
-        <div><small>Promoción de lanzamiento</small>Cadena + dije desde <b>$599.900</b></div>
+        <img src="img/p27.jpg" alt="Cadenas con dije en oro 18K">
+        <div><small>Regalo de Navidad</small><b>Cadena + dije</b><span class="offer-sub">En 45 y 50 cm. Pregunta su disponibilidad.</span></div>
       </div>
       <div class="cta">
         <a class="btn solid" href="https://wa.me/573145296891?text=Hola%2C%20quiero%20info%20de%20la%20promo%20cadena%20%2B%20dije%20de%20Sant'Angelo" target="_blank" rel="noopener">
@@ -341,7 +354,7 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 <section class="band promo" id="promociones">
   <div class="wrap">
     <div class="head">
-      <div><h2>Promo de lanzamiento</h2><p class="lead">Precios especiales de lanzamiento en oro amarillo colombiano 18K. Escríbenos para separar la tuya.</p></div>
+      <div><h2>Promo de lanzamiento</h2><p class="lead">Piezas en oro amarillo colombiano 18K. Escríbenos por WhatsApp para conocer precio y disponibilidad, y separar la tuya.</p></div>
     </div>
     <div class="perks">
       <div><b>Certificado y bolsa de lujo</b>Cada joya incluye certificado de garantía de por vida de oro 18K.</div>
@@ -379,27 +392,6 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 
-<section class="band bal" id="balineria">
-  <div class="wrap">
-    <figure><img src="img/balines.jpg" alt="Promoción balinería diamantada en oro 18K Sant'Angelo"></figure>
-    <div>
-      <h2>Promoción balinería</h2>
-      <p class="lead">Balines diamantados en oro 18K para armar o ampliar tu pulsera. Llevando 10 unidades, pagas menos por cada una. Brillo, elegancia, distinción.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Tamaño</th><th>Por unidad</th><th>10 unidades</th><th>Ahorro</th></tr></thead>
-        <tbody>
-          <tr><td>#3</td><td>$33.000</td><td>$200.000</td><td>$130.000</td></tr>
-          <tr><td>#4</td><td>$49.000</td><td>$400.000</td><td>$90.000</td></tr>
-          <tr><td>#5</td><td>$68.000</td><td>$576.000</td><td>$104.000</td></tr>
-          <tr><td>#6</td><td>$83.000</td><td>$798.000</td><td>$32.000</td></tr>
-          <tr><td>#7</td><td>$118.000</td><td>$1.042.000</td><td>$138.000</td></tr>
-        </tbody>
-      </table></div>
-      <a class="btn solid" style="margin-top:28px" href="https://wa.me/573145296891?text=Hola%2C%20me%20interesa%20la%20promoci%C3%B3n%20de%20balineria%20de%20Sant'Angelo" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
-      <p class="note">Precios de lanzamiento por tiempo limitado.</p>
-    </div>
-  </div>
-</section>
 
 <section class="band how3" id="comprar">
   <div class="wrap">
@@ -427,7 +419,7 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 </section>
 
 <footer class="band">
-  <div class="wrap"><span>© 2026 Sant'Angelo Joyería 18K · Pasto, Nariño, Colombia</span><span>Precios en pesos colombianos, sujetos al valor del oro.</span></div>
+  <div class="wrap"><span>© 2026 Sant'Angelo Joyería 18K · Pasto, Nariño, Colombia</span><span>Oro 18K garantizado · Garantía de por vida</span></div>
 </footer>
 
 <!-- Botón flotante WhatsApp -->
@@ -446,17 +438,14 @@ footer.band{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 {
 const WA='573145296891';
 
-// Galería con 9 productos
+// Galería "La colección": cada foto con su nombre correcto
 const items=[
-  {img:'teddy',name:'Cadenitas con dije',desc:'Cruz, Virgen, osito, corazón o estrella en oro 18K.',tag:'Desde $599.900',feature:true},
-  {img:'dijes',name:'Dijes disponibles',desc:'San Miguel, Virgen de Guadalupe, cruces, lunas y más.'},
-  {img:'topos1',name:'Topos clásicos',desc:'Variedad de diseños desde 0,56 g por par.'},
-  {img:'topos2',name:'Topos de esmeralda',desc:'Esmeraldas naturales en oro 18K.'},
-  {img:'topos3',name:'Topos trébol',desc:'Trébol diamantado en varios tamaños.'},
-  {img:'anillos',name:'Anillos de sello',desc:'Virgen, Corona y León. Tallas 8 a 12.'},
-  {img:'pulseras',name:'Pulseras tejidas',desc:'A medida: color, tejido y tamaño de balín a elección.'},
-  {img:'cadenas',name:'Cadenas italianas',desc:'Cubana, lazo, rolo y más. Marcadas Italy.'},
-  {img:'planas',name:'Pulseras San Benito',desc:'Hilo rojo con medalla en oro 18K.'}
+  {img:'topos2',name:'Cadenitas con dije',desc:'Cruces, Virgen, osito, luna y más, en 45 y 50 cm.'},
+  {img:'teddy',name:'Anillos de sello',desc:'Virgen, corona y león en relieve. Tallas 8 a 12.'},
+  {img:'topos3',name:'Cadenas italianas',desc:'Cubana, lazo, rolo y más, marcadas Italy.'},
+  {img:'anillos',name:'Topos clásicos',desc:'Virgen, cruz, ositos y corazón.'},
+  {img:'dijes',name:'Topos trébol',desc:'Trébol diamantado en varios tamaños.'},
+  {img:'pulseras',name:'Pulseras tejidas',desc:'A medida: color, tejido y tamaño de balín a elección.'}
 ];
 
 const $=s=>document.querySelector(s);
@@ -491,52 +480,47 @@ g.querySelectorAll('.ig-card').forEach(card=>{
   });
 });
 
-// ============ PROMOCIONES (orden del Word) ============
-// Para editar: cambia nombre, descripción o precios aquí. a = antes, h = ahora (sin puntos).
+// ============ PROMOCIONES (orden del Word, sin precios) ============
+// Para editar: cambia nombre o descripción aquí. "op" son las opciones que se muestran como etiquetas.
 const promos=[
-  {n:1,img:['p01'],name:'Pulsera intercalada diamantada',desc:'22 balines diamantados de 5mm + 40 balines de 4mm + 2 balines de 3mm en las puntas.',v:[{a:3581500,h:2755000}]},
-  {n:2,img:['p02'],name:'Pulsera negra intercalada',desc:'10 balines diamantados de 7mm intercalados con neopreno. 2 balines de 3mm en las puntas.',v:[{a:1626300,h:1251000}]},
-  {n:3,img:['p03'],name:'Pulsera intercalada',desc:'7 balines diamantados de 6mm intercalados con neopreno. 2 balines de 3mm en las puntas.',v:[{a:893100,h:687000}]},
-  {n:4,img:['p04'],name:'Pulseras intercaladas',desc:'Roja: 7 bolas diamantadas de 4mm + neoprenos + 2 punteras de 3mm. Negra: 7 balines diamantados de 5mm + neoprenos + 2 punteras de 3mm.',v:[{l:'Pulsera roja',a:432900,h:333000},{l:'Pulsera negra',a:579800,h:446000}]},
-  {n:5,img:['p05'],name:'Pulsera de protección San Benito',desc:'Dije de San Benito + 24 bolas diamantadas de 4mm.',v:[{a:1420900,h:1093000}]},
-  {n:6,img:['p06'],name:'Brazalete negro y anillo diamantado',desc:'Brazalete negro: 24 bolas diamantadas #3. Anillo diamantado: 7 bolas diamantadas de 3mm.',v:[{l:'Brazalete negro',a:679900,h:523000},{l:'Anillo diamantado',a:224900,h:173000}]},
-  {n:7,img:['p07'],name:'Pulsera personalizada',desc:'En el color que desees. 1 balín diamantado de 8mm en el centro + 4 balines de 6mm alrededor + 2 punteras de 3mm.',v:[{a:759200,h:584000}]},
-  {n:8,img:['p08'],name:'Colección de anillos diamantados',desc:'14 modelos tejidos con balines diamantados y dije de San Benito.',ask:true,list:['Dije de San Benito + 10 balines de 4mm','27 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije de San Benito + 10 balines #5','8 balines de 4mm','10 balines de 4mm','Dije central de San Benito + 24 balines de 3mm','AGOTADO','Dije central de San Benito + 24 balines de 3mm','10 bolas diamantadas de 4mm','30 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije central de San Benito + 10 balines de 4mm','8 bolas diamantadas de 4mm']},
-  {n:9,img:['p09'],name:'Hilos de oro para compartir',desc:'Hilos con bola diamantada de 3mm o de 4mm.',v:[{l:'Bola de 3mm · una unidad',a:91000,h:70000},{l:'Bola de 3mm · dos unidades',a:169000,h:130000},{l:'Bola de 4mm · una unidad',a:156000,h:120000},{l:'Bola de 4mm · dos unidades',a:299000,h:230000}]},
-  {n:10,img:['p10'],name:'Pulsera negra diamantada',desc:'7 bolas diamantadas de 8mm + 2 punteras de 3mm.',v:[{a:1544400,h:1188000}]},
-  {n:11,img:['p11'],name:'Pulsera negra San Benito',desc:'Dije central de San Benito + 6 bolas diamantadas de 7mm.',v:[{a:1192000,h:916900}]},
-  {n:12,img:['p12'],name:'Pulsera negra diamantada',desc:'12 bolas diamantadas de 6mm + 2 punteras de 3mm.',v:[{a:1452100,h:1117000}]},
-  {n:13,img:['p13'],name:'Pulsera negra diamantada',desc:'6 bolas diamantadas de 7mm + 2 punteras de 3mm.',v:[{a:1023100,h:787000}]},
-  {n:14,img:['p14'],name:'Pulseras diamantadas',desc:'3 bolas diamantadas de 6mm + 4 bolas diamantadas #4.',v:[{l:'Una unidad',a:572000,h:440000},{l:'Las dos unidades',a:1128400,h:868000}]},
-  {n:15,img:['p15'],name:'Pulsera diamantada',desc:'12 balines #6 + 24 balines #4 + 2 punteras de 3mm.',v:[{a:2623400,h:2018000}]},
-  {n:16,img:['p16'],name:'Pulsera negra de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.',v:[{a:483600,h:372000}]},
-  {n:17,img:['p17'],name:'Pulsera roja de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.',v:[{a:483600,h:372000}]},
-  {n:18,img:['p18'],name:'Pulseras rojas para compartir',desc:'5 balines diamantados #5 intercalados con neopreno.',v:[{l:'Una unidad',a:383500,h:295000},{l:'Dos unidades',a:748800,h:576000}]},
-  {n:19,img:['p19'],name:'Pulsera roja intercalada',desc:'12 balines diamantados #5 intercalados con neopreno + 2 punteras #3.',v:[{a:916500,h:705000}]},
-  {n:20,img:['p20'],name:'Hilos de protección San Benito para compartir',desc:'Hilos con bola diamantada de 3mm y dije de San Benito.',v:[{l:'Una unidad',a:266000,h:205000},{l:'Dos unidades',a:519800,h:399900}]},
-  {n:21,img:['p21','p21b'],name:'Anillo San Miguel Arcángel',desc:'21,8 g en oro 18K colombiano macizo.',v:[{a:10987000,h:9156000}]},
-  {n:22,img:['p22'],name:'Anillo enredadera',desc:'Diseño exclusivo en enredadera. Se ajusta a la talla.',ask:true},
-  {n:23,img:['p23'],name:'Aretes en filigrana',desc:'Aretes en filigrana de oro 18K.',ask:true},
-  {n:24,img:['p24'],name:'Anillo de esmeralda',desc:'Esmeralda ovalada natural extrafina con incrustaciones de 20 diamantes naturales en oro 18K. El regalo perfecto para ti o tu persona favorita.',v:[{a:3102000,h:2698000}]},
-  {n:25,img:['p25'],name:'Anillo con circón',desc:'Circón efecto diamante de alta calidad. El regalo perfecto para ti o tu persona favorita.',v:[{a:1110000,h:999000}]},
-  {n:26,img:['p26'],name:'Cadenas con 20% de descuento',desc:'Pregunta por su disponibilidad. El regalo perfecto para ti o tu persona favorita.',off:'-20%',ask:true},
-  {n:27,img:['p27'],name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.',from:599900}
+  {img:['p01'],name:'Pulsera intercalada diamantada',desc:'22 balines diamantados de 5mm + 40 balines de 4mm + 2 balines de 3mm en las puntas.'},
+  {img:['p02'],name:'Pulsera negra intercalada',desc:'10 balines diamantados de 7mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
+  {img:['p03'],name:'Pulsera intercalada',desc:'7 balines diamantados de 6mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
+  {img:['p04'],name:'Pulseras intercaladas',desc:'Roja: 7 bolas diamantadas de 4mm + neoprenos + 2 punteras de 3mm. Negra: 7 balines diamantados de 5mm + neoprenos + 2 punteras de 3mm.',op:['Pulsera roja','Pulsera negra']},
+  {img:['p05'],name:'Pulsera de protección San Benito',desc:'Dije de San Benito + 24 bolas diamantadas de 4mm.'},
+  {img:['p06'],name:'Brazalete negro y anillo diamantado',desc:'Brazalete negro: 24 bolas diamantadas #3. Anillo diamantado: 7 bolas diamantadas de 3mm.',op:['Brazalete negro','Anillo diamantado']},
+  {img:['p07'],name:'Pulsera personalizada',desc:'En el color que desees. 1 balín diamantado de 8mm en el centro + 4 balines de 6mm alrededor + 2 punteras de 3mm.'},
+  {img:['p08'],name:'Colección de anillos diamantados',desc:'14 modelos tejidos con balines diamantados y dije de San Benito.',list:['Dije de San Benito + 10 balines de 4mm','27 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije de San Benito + 10 balines #5','8 balines de 4mm','10 balines de 4mm','Dije central de San Benito + 24 balines de 3mm','AGOTADO','Dije central de San Benito + 24 balines de 3mm','10 bolas diamantadas de 4mm','30 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije central de San Benito + 10 balines de 4mm','8 bolas diamantadas de 4mm']},
+  {img:['p09'],name:'Hilos de oro para compartir',desc:'Hilos con bola diamantada de 3mm o de 4mm.',op:['Bola de 3mm','Bola de 4mm','Una o dos unidades']},
+  {img:['p10'],name:'Pulsera negra diamantada',desc:'7 bolas diamantadas de 8mm + 2 punteras de 3mm.'},
+  {img:['p11'],name:'Pulsera negra San Benito',desc:'Dije central de San Benito + 6 bolas diamantadas de 7mm.'},
+  {img:['p12'],name:'Pulsera negra diamantada',desc:'12 bolas diamantadas de 6mm + 2 punteras de 3mm.'},
+  {img:['p13'],name:'Pulsera negra diamantada',desc:'6 bolas diamantadas de 7mm + 2 punteras de 3mm.'},
+  {img:['p14'],name:'Pulseras diamantadas',desc:'3 bolas diamantadas de 6mm + 4 bolas diamantadas #4.',op:['Una o dos unidades']},
+  {img:['p15'],name:'Pulsera diamantada',desc:'12 balines #6 + 24 balines #4 + 2 punteras de 3mm.'},
+  {img:['p16'],name:'Pulsera negra de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
+  {img:['p17'],name:'Pulsera roja de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
+  {img:['p18'],name:'Pulseras rojas para compartir',desc:'5 balines diamantados #5 intercalados con neopreno.',op:['Una o dos unidades']},
+  {img:['p19'],name:'Pulsera roja intercalada',desc:'12 balines diamantados #5 intercalados con neopreno + 2 punteras #3.'},
+  {img:['p20'],name:'Hilos de protección San Benito para compartir',desc:'Hilos con bola diamantada de 3mm y dije de San Benito.',op:['Una o dos unidades']},
+  {img:['p21','p21b'],name:'Anillo San Miguel Arcángel',desc:'21,8 g en oro 18K colombiano macizo.'},
+  {img:['p22'],name:'Anillo enredadera',desc:'Diseño exclusivo en enredadera. Se ajusta a la talla.'},
+  {img:['p23'],name:'Aretes en filigrana',desc:'Aretes en filigrana de oro 18K.'},
+  {img:['p25'],name:'Anillo con circón',desc:'Circón efecto diamante de alta calidad. El regalo perfecto para ti o tu persona favorita.'},
+  {img:['p26'],name:'Cadenas italianas',desc:'Varios modelos, grosores y largos. Pregunta por su disponibilidad.'},
+  {img:['p27'],name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.'}
 ];
-const cop=x=>'$'+x.toLocaleString('es-CO');
 const pg=$('#pgrid');
-pg.innerHTML=promos.map(p=>{
-  const msg=encodeURIComponent(`Hola Sant'Angelo, quiero separar: ${p.n}. ${p.name}`);
-  const top=p.v?Math.round(Math.max(...p.v.map(v=>(1-v.h/v.a)*100))):0;
-  const price=p.v?p.v.map(v=>`<div class="pv">${v.l?`<small>${v.l}</small>`:''}<div class="pline"><s>Antes ${cop(v.a)}</s><b>${cop(v.h)}</b><em>Ahorras ${cop(v.a-v.h)}</em></div></div>`).join('')
-    :p.from?`<div class="pv"><div class="pline"><b>Desde ${cop(p.from)}</b></div></div>`
-    :`<div class="pv"><span class="pask">Pregunta por su precio</span></div>`;
+pg.innerHTML=promos.map((p,k)=>{
+  const n=k+1;
+  const msg=encodeURIComponent(`Hola Sant'Angelo, quiero precio y disponibilidad de: ${n}. ${p.name}`);
   return `<article class="pcard">
-    <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(p.n).padStart(2,'0')}</span>${p.off||top?`<span class="poff">${p.off||'-'+top+'%'}</span>`:''}</button>
-    ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,k)=>`<button type="button" class="${k?'':'on'}" data-sw="${im}" aria-label="Ver foto ${k+1}"><img src="img/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
+    <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(n).padStart(2,'0')}</span></button>
+    ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,j)=>`<button type="button" class="${j?'':'on'}" data-sw="${im}" aria-label="Ver foto ${j+1}"><img src="img/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
     <div class="ptx"><h3>${p.name}</h3><p>${p.desc}</p>
+    ${p.op?`<div class="pops">${p.op.map(o=>`<span>${o}</span>`).join('')}</div>`:''}
     ${p.list?`<details><summary>Ver los ${p.list.length} modelos</summary><ol>${p.list.map(x=>`<li${x==='AGOTADO'?' class="out"':''}>${x==='AGOTADO'?'Agotado':x}</li>`).join('')}</ol></details>`:''}
-    ${price}
-    <div class="pcta"><a class="btn solid" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Separar por WhatsApp</a></div></div>
+    <div class="pcta"><a class="btn solid" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Pregunta precio por WhatsApp</a></div></div>
   </article>`;
 }).join('');
 pg.addEventListener('click',e=>{
@@ -550,6 +534,15 @@ const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow=''};
 lbClose.addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+// ============ NAVIDAD: copos dorados (se apaga solo desde el 7 de enero de 2027) ============
+if(new Date()>=new Date('2027-01-07')){document.body.classList.remove('xmas')}
+else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,f=[];
+  const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.round(Math.min(70,W/18));f=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.6+.3,d:Math.random()*Math.PI*2}))};
+  size();addEventListener('resize',size);
+  const tick=()=>{x.clearRect(0,0,W,H);for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.r>2?'rgba(233,210,154,.85)':'rgba(255,248,230,.6)';x.fill()}requestAnimationFrame(tick)};
+  tick();
+}
 }
 </script>
 
