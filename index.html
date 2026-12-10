@@ -323,6 +323,73 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
 .value .note{margin-top:22px;font-size:14px;color:#8f846f}
 @media(max-width:820px){.value .wrap{grid-template-columns:minmax(0,1fr)}.vfig{max-width:440px}.stamp{right:12px}}
 @media(max-width:520px){.vlist{grid-template-columns:minmax(0,1fr)}}
+/* ============ CUIDA TU JOYA ============ */
+.care{background:linear-gradient(180deg,var(--black) 0%,#0c0a07 100%);border-top:1px solid rgba(201,164,92,.15)}
+.care-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:end;margin-bottom:40px}
+.care h2{color:#f7eedb}
+.care .lead{color:#b5a789;margin-top:14px}
+.rule{border:1px solid var(--gold);border-radius:20px;padding:24px 26px;background:linear-gradient(135deg,rgba(201,164,92,.14),rgba(201,164,92,.03));position:relative}
+.rule small{display:block;color:var(--gold);font-size:13px;margin-bottom:8px}
+.rule q{display:block;font:italic 500 clamp(24px,2.6vw,32px)/1.15 "Cormorant Garamond",serif;color:#f7eedb;quotes:none}
+.rule p{color:#b5a789;font-size:14px;margin-top:10px}
+.clean{border:1px solid rgba(201,164,92,.22);border-radius:22px;background:#0e0c0a;padding:clamp(20px,3vw,32px);margin-bottom:28px}
+.clean-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:22px}
+.clean-h h3{color:#f7eedb;font-size:28px}
+.clean-h span{color:#9d917a;font-size:14px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
+.st{position:relative;text-align:center;padding:0 6px}
+.st:not(:last-child)::after{content:"";position:absolute;top:44px;left:calc(50% + 52px);right:calc(-50% + 52px);border-top:1px dashed rgba(201,164,92,.45)}
+.st .ic{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,#2a2013,#0e0c0a 70%);display:flex;align-items:center;justify-content:center;position:relative}
+.st .ic::before{counter-increment:st;content:counter(st);position:absolute;top:-4px;right:-4px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#e9d29a,#b88d40);color:#1a1206;font:600 14px/28px Jost,sans-serif}
+.st svg{width:46px;height:46px;stroke:var(--gold2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.st b{display:block;color:#f3e9d3;font-weight:500;margin-bottom:4px}
+.st p{color:#b5a789;font-size:14px}
+@media(max-width:820px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.st:not(:last-child)::after{display:none}}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.tip{border:1px solid rgba(201,164,92,.2);border-radius:18px;padding:22px;background:#0e0c0a;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;transition:border-color .25s,transform .25s}
+.tip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tip svg{width:52px;height:52px;stroke:var(--gold2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tip h3{font-size:22px;color:#f7eedb;margin-bottom:6px}
+.tip p{color:#b5a789;font-size:15px}
+@media(max-width:980px){.tips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tips{grid-template-columns:minmax(0,1fr)}}
+.dodont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dd{border-radius:18px;padding:22px 24px;border:1px solid}
+.dd.yes{border-color:rgba(126,200,140,.35);background:rgba(126,200,140,.05)}
+.dd.no{border-color:rgba(220,110,110,.35);background:rgba(220,110,110,.05)}
+.dd h3{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dd.yes h3{color:#a9dcb3}.dd.no h3{color:#eaa5a5}
+.dd h3 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dd ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.dd li{color:#e6dcc6;font-size:15px;padding-left:20px;position:relative}
+.dd li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%}
+.dd.yes li::before{background:#7ec88c}.dd.no li::before{background:#dc6e6e}
+@media(max-width:700px){.dodont{grid-template-columns:minmax(0,1fr)}.care-top{grid-template-columns:minmax(0,1fr)}}
+.care-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(201,164,92,.2)}
+.care-cta p{color:#d6c9ae;max-width:60ch}
+
+/* ============ FORMULARIO DE DUDAS ============ */
+.contact .wrap{align-items:start}
+.contact .links{margin-top:26px}
+.form{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);background:rgba(14,12,10,.85)}
+.form h3{color:#f7eedb;font-size:28px}
+.form form>p{color:#b5a789;font-size:15px;margin:6px 0 18px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:14px;color:#d9ccb2}
+.fld label i{font-style:normal;color:#8f846f}
+.fld input,.fld textarea{font:16px Jost,sans-serif;color:#f3e9d3;background:#14110d;border:1px solid rgba(201,164,92,.3);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--gold2);outline-offset:1px;border-color:transparent}
+.fld input[aria-invalid=true]{border-color:#dc6e6e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%;justify-content:center}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.fmsg{margin-top:12px;font-size:15px;min-height:1.4em}
+.fmsg.ok{color:#a9dcb3}.fmsg.err{color:#eaa5a5}
+.fdone{text-align:center;padding:24px 8px}
+.fdone svg{width:56px;height:56px;stroke:var(--gold2);fill:none;stroke-width:1.5;margin:0 auto 12px;display:block}
+.fdone h3{margin-bottom:8px}
+.fdone p{color:#b5a789}
 </style>
 </head>
 <body class="xmas">
@@ -337,7 +404,7 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
       <a href="#coleccion">Colección</a>
       <a href="#sanbenito">San Benito</a>
       <a href="#valor">El oro</a>
-      <a href="#comprar">Cómo comprar</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn solid" href="https://wa.me/573145296891?text=Hola%2C%20quiero%20ver%20la%20colecci%C3%B3n%20de%20Sant'Angelo" target="_blank" rel="noopener">WhatsApp</a>
@@ -436,6 +503,44 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
   </div>
 </section>
 
+<section class="band care" id="cuidados">
+  <div class="wrap">
+    <div class="care-top">
+      <div>
+        <h2>Cuida tu joya</h2>
+        <p class="lead">El oro 18K es noble y dura toda la vida. Con estos cuidados sencillos tu joya conserva el brillo del primer día.</p>
+      </div>
+      <div class="rule"><small>La regla de oro</small><q>Lo último que te pones, lo primero que te quitas.</q><p>Ponte la joya después del perfume, la crema y el maquillaje, y quítatela antes de bañarte o hacer ejercicio.</p></div>
+    </div>
+
+    <div class="clean">
+      <div class="clean-h"><h3>Limpieza en casa</h3><span>Una vez al mes · 5 minutos</span></div>
+      <div class="steps4">
+        <div class="st"><div class="ic"><svg viewBox="0 0 48 48"><path d="M8 22h32l-3 16a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z"/><path d="M14 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0"/><path d="M20 14c0-3 3-3 3-6M27 15c0-3 3-3 3-6"/></svg></div><b>Agua tibia y jabón</b><p>Un recipiente con agua tibia y unas gotas de jabón neutro.</p></div>
+        <div class="st"><div class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="11"/><circle cx="24" cy="27" r="6"/><path d="M19 12l5-5 5 5"/><path d="M13 9l1 3M35 9l-1 3"/></svg></div><b>Deja reposar</b><p>Sumerge la joya de 5 a 10 minutos para soltar la suciedad.</p></div>
+        <div class="st"><div class="ic"><svg viewBox="0 0 48 48"><path d="M8 36l18-18"/><rect x="24" y="8" width="16" height="10" rx="3" transform="rotate(45 32 13)"/><path d="M27 10l2-2M31 14l2-2M35 18l2-2"/></svg></div><b>Cepillo suave</b><p>Frota con un cepillo de dientes suave, sin presionar.</p></div>
+        <div class="st"><div class="ic"><svg viewBox="0 0 48 48"><path d="M10 14h28v22H10z"/><path d="M10 20h28M16 26c3 3 6 3 9 0s6-3 9 0"/></svg></div><b>Enjuaga y seca</b><p>Enjuaga con agua limpia y seca con un paño suave, sin frotar fuerte.</p></div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <div class="tip"><svg viewBox="0 0 52 52"><rect x="10" y="18" width="32" height="24" rx="4"/><path d="M10 26h32M22 18v-4a4 4 0 0 1 8 0v4"/><circle cx="26" cy="33" r="3"/></svg><div><h3>Guárdala sola</h3><p>Cada joya en su bolsita o compartimiento, para que no se rayen ni se enreden las cadenas.</p></div></div>
+      <div class="tip"><svg viewBox="0 0 52 52"><path d="M10 30c4-4 8-4 12 0s8 4 12 0 6-3 8-2"/><path d="M10 38c4-4 8-4 12 0s8 4 12 0 6-3 8-2"/><path d="M14 10l24 24M38 10L14 34"/></svg><div><h3>Lejos del cloro</h3><p>Quítatela para la piscina, el jacuzzi y la limpieza del hogar. El cloro daña el oro y las soldaduras.</p></div></div>
+      <div class="tip"><svg viewBox="0 0 52 52"><rect x="16" y="20" width="20" height="24" rx="5"/><path d="M22 20v-6h8v6M20 10h12"/><path d="M38 16c3-1 5 0 6 2M38 22c3 0 5 1 6 3"/></svg><div><h3>Perfume primero</h3><p>Perfumes, cremas y lacas opacan el brillo. Aplícalos y deja secar antes de ponerte tus joyas.</p></div></div>
+      <div class="tip"><svg viewBox="0 0 52 52"><path d="M8 26h6M38 26h6"/><rect x="14" y="18" width="5" height="16" rx="2"/><rect x="33" y="18" width="5" height="16" rx="2"/><path d="M19 26h14"/></svg><div><h3>Sin golpes ni esfuerzo</h3><p>Quítate anillos y pulseras para el gimnasio, el deporte o al cargar peso. Así evitas golpes y deformaciones.</p></div></div>
+      <div class="tip"><svg viewBox="0 0 52 52"><path d="M10 34c6-10 26-10 32 0"/><circle cx="16" cy="32" r="3"/><circle cx="26" cy="29" r="3"/><circle cx="36" cy="32" r="3"/><path d="M10 34c-2 3-2 6 1 8M42 34c2 3 2 6-1 8"/></svg><div><h3>Pulseras tejidas</h3><p>Evita mojarlas por mucho tiempo. Si se mojan, sécalas con un paño y déjalas secar al aire, sin secador.</p></div></div>
+      <div class="tip"><svg viewBox="0 0 52 52"><circle cx="24" cy="24" r="12"/><path d="M33 33l9 9"/><path d="M20 24l3 3 6-6"/></svg><div><h3>Revísala de vez en cuando</h3><p>Si notas un broche flojo, un balín suelto o un hilo gastado, escríbenos antes de que se pierda.</p></div></div>
+    </div>
+
+    <div class="dodont">
+      <div class="dd yes"><h3><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Sí</h3><ul><li>Lávala con agua tibia y jabón neutro.</li><li>Sécala siempre con un paño suave.</li><li>Guárdala en su bolsa o estuche.</li><li>Quítatela antes de dormir, bañarte o entrenar.</li><li>Las joyas con piedras, solo con un paño húmedo.</li></ul></div>
+      <div class="dd no"><h3><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>No</h3><ul><li>Cloro, blanqueadores o productos de aseo.</li><li>Pasta de dientes, bicarbonato o polvos que rayen.</li><li>Agua de piscina o de mar.</li><li>Guardarla junto a otras joyas sin protección.</li><li>Lavar las piedras con vapor o limpiadores ultrasónicos.</li></ul></div>
+    </div>
+
+    <div class="care-cta"><p>¿Tienes una duda sobre el cuidado de tu joya? Escríbenos y te asesoramos.</p><a class="btn ghost" href="https://wa.me/573145296891?text=Hola%20Sant'Angelo%2C%20tengo%20una%20duda%20sobre%20el%20cuidado%20de%20mi%20joya" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+  </div>
+</section>
+
 <section class="band how3" id="comprar">
   <div class="wrap">
     <h2>Cómo comprar</h2>
@@ -452,11 +557,24 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
     <div>
       <h2>Ven a ver el brillo de cerca</h2>
       <p class="lead">Atendemos por WhatsApp e Instagram. Pregunta por diseños a medida, pulseras tejidas en tu color y tallas de anillo.</p>
+      <div class="links">
+        <a href="https://wa.me/573145296891?text=Hola%20Sant'Angelo%2C%20me%20interesa%20una%20joya" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>314 529 6891</b></span><span class="gold">→</span></a>
+        <a href="https://www.instagram.com/joyeria18k_santangelo/" target="_blank" rel="noopener"><span><small>Instagram</small><b>@joyeria18k_santangelo</b></span><span class="gold">→</span></a>
+        <a href="https://www.tiktok.com/@joyeria.santangelo" target="_blank" rel="noopener"><span><small>TikTok</small><b>@joyeria.santangelo</b></span><span class="gold">→</span></a>
+      </div>
     </div>
-    <div class="links">
-      <a href="https://wa.me/573145296891?text=Hola%20Sant'Angelo%2C%20me%20interesa%20una%20joya" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>314 529 6891</b></span><span class="gold">→</span></a>
-      <a href="https://www.instagram.com/joyeria18k_santangelo/" target="_blank" rel="noopener"><span><small>Instagram</small><b>@joyeria18k_santangelo</b></span><span class="gold">→</span></a>
-      <a href="https://www.tiktok.com/@joyeria.santangelo" target="_blank" rel="noopener"><span><small>TikTok</small><b>@joyeria.santangelo</b></span><span class="gold">→</span></a>
+    <div class="form" id="dudas">
+      <form id="dudasForm" novalidate>
+        <h3>¿Tienes alguna duda?</h3>
+        <p>Déjanos tus datos y te contactamos.</p>
+        <div class="fld"><label for="f-nombre">Nombre</label><input id="f-nombre" name="Nombre" autocomplete="name" required></div>
+        <div class="fld"><label for="f-correo">Correo</label><input id="f-correo" name="Correo" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="fld"><label for="f-tel">Teléfono</label><input id="f-tel" name="Teléfono" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="fld"><label for="f-duda">Tu duda <i>(opcional)</i></label><textarea id="f-duda" name="Duda"></textarea></div>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid" type="submit" id="f-btn">Enviar</button>
+        <div class="fmsg" id="f-msg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -586,6 +704,31 @@ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const tick=()=>{x.clearRect(0,0,W,H);for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.r>2?'rgba(233,210,154,.85)':'rgba(255,248,230,.6)';x.fill()}requestAnimationFrame(tick)};
   tick();
 }
+}
+// ============ FORMULARIO DE DUDAS ============
+{
+const f=document.getElementById('dudasForm'),btn=document.getElementById('f-btn'),msg=document.getElementById('f-msg');
+const DEST='https://formsubmit.co/ajax/oabh19@gmail.com';
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.className='fmsg';msg.textContent='';
+  const req=['f-nombre','f-correo','f-tel'].map(id=>document.getElementById(id));
+  let bad=null;
+  req.forEach(el=>{let ok=el.value.trim()!=='';if(el.type==='email')ok=ok&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());if(el.type==='tel')ok=ok&&el.value.replace(/\D/g,'').length>=7;el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el});
+  if(bad){msg.className='fmsg err';msg.textContent='Revisa los campos marcados: nombre, un correo válido y un teléfono.';bad.focus();return}
+  if(f._honey.value)return;
+  const data=Object.fromEntries(new FormData(f));delete data._honey;
+  data._subject='Nueva duda desde la página Sant\'Angelo';data._template='table';data._captcha='false';
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch(DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;
+    f.innerHTML='<div class="fdone"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24"/><path d="M18 29l7 7 13-15"/></svg><h3>¡Gracias!</h3><p>Recibimos tus datos. Te contactaremos muy pronto.</p></div>';
+  }catch(_){
+    btn.disabled=false;btn.textContent='Enviar';
+    msg.className='fmsg err';msg.textContent='No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp al 314 529 6891.';
+  }
+});
 }
 </script>
 
