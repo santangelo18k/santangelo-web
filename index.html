@@ -170,6 +170,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .ptx ol li.out{color:#6f6656;text-decoration:line-through}
 .pops{display:flex;flex-wrap:wrap;gap:6px}
 .pops span{font-size:13px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.ppromo{display:inline-block;align-self:flex-start;margin:2px 0 8px;font-size:14px;font-weight:600;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:999px;padding:5px 14px}
 
 /* ============ GALERÍA INSTAGRAM ============ */
 .cat{background:linear-gradient(180deg,var(--black) 0%,#0a0806 100%)}
@@ -669,7 +670,22 @@ const promos=[
   {img:['p23'],name:'Aretes en filigrana',desc:'Aretes en filigrana de oro 18K.'},
   {img:['p25'],name:'Anillo con circón',desc:'Circón efecto diamante de alta calidad. El regalo perfecto para ti o tu persona favorita.'},
   {img:['p26'],name:'Cadenas italianas',desc:'Varios modelos, grosores y largos. Pregunta por su disponibilidad.'},
-  {img:['p27'],name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.'}
+  {img:['p27'],name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.'},
+  {img:['n01'],name:'Pulsera intercalada con neoprenos',desc:'5 bolas diamantadas de 4mm intercaladas con neopreno. Varios colores.'},
+  {img:['n02'],name:'Pulsera del color de tu elección',desc:'9 bolas diamantadas de 3mm. Tejida en el color que prefieras.'},
+  {img:['n03'],name:'Pulseras familiares',desc:'Hilo rojo tejido con balines de oro 18K, para toda la familia.',op:['Balín de 3mm','Balín de 4mm'],promo:'Promo: 3 por $180.000'},
+  {img:['n04'],name:'Pulsera intercalada',desc:'5 bolas diamantadas intercaladas con neopreno.',op:['Bolas de 5mm','Bolas de 6mm']},
+  {img:['n05'],name:'Pulsera negra diamantada',desc:'9 bolas diamantadas de 5mm.'},
+  {img:['n06'],name:'Pulsera negra diamantada',desc:'5 bolas diamantadas de 6mm.'},
+  {img:['n07'],name:'Pulsera negra con bola central',desc:'Bola central de 8mm, 6 bolas diamantadas de 5mm alrededor y punteras de 3mm.'},
+  {img:['n08'],name:'Pulsera negra diamantada',desc:'3 bolas diamantadas de 6mm y 4 bolas de 5mm alrededor.'},
+  {img:['n09'],name:'Pulsera negra diamantada',desc:'13 balines diamantados de 5mm.'},
+  {img:['n10'],name:'Pulsera rosada San Benito',desc:'Dije de San Benito, 2 balines de 6mm, 2 balines de 5mm, balines de 4mm y 2 punteras de 3mm.'},
+  {img:['n11'],name:'Anillos tejidos',desc:'Escoge el diseño que más te guste: colores, tejidos y balines en oro 18K.'},
+  {img:['n12'],name:'Promo anillos tejidos',desc:'Anillos tejidos con balines diamantados en oro 18K.',promo:'Desde $85.000'},
+  {img:['n13'],name:'Pulsera roja diamantada',desc:'10 bolas diamantadas de 4mm.'},
+  {img:['n14'],name:'Pulsera diamantada',desc:'10 bolas diamantadas.',op:['Bolas de 5mm','Bolas de 6mm']},
+  {img:['n15'],name:'Pulsera diamantada',desc:'10 bolas diamantadas de 8mm.'}
 ];
 const pg=$('#pgrid');
 pg.innerHTML=promos.map((p,k)=>{
@@ -679,6 +695,7 @@ pg.innerHTML=promos.map((p,k)=>{
     <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(n).padStart(2,'0')}</span></button>
     ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,j)=>`<button type="button" class="${j?'':'on'}" data-sw="${im}" aria-label="Ver foto ${j+1}"><img src="img/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
     <div class="ptx"><h3>${p.name}</h3><p>${p.desc}</p>
+    ${p.promo?`<div class="ppromo">${p.promo}</div>`:''}
     ${p.op?`<div class="pops">${p.op.map(o=>`<span>${o}</span>`).join('')}</div>`:''}
     ${p.list?`<details><summary>Ver los ${p.list.length} modelos</summary><ol>${p.list.map(x=>`<li${x==='AGOTADO'?' class="out"':''}>${x==='AGOTADO'?'Agotado':x}</li>`).join('')}</ol></details>`:''}
     <div class="pcta"><a class="btn solid" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Pregunta precio por WhatsApp</a></div></div>
