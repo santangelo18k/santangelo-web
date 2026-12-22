@@ -139,6 +139,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .perks div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(201,164,92,.05);font-size:15px;color:#e6dcc6}
 .perks b{display:block;color:var(--gold2);font-weight:500}
 @media(max-width:760px){.perks{grid-template-columns:minmax(0,1fr)}}
+.pfilter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 26px;scroll-margin-top:130px}
+.pfilter button{font:500 15px Jost,sans-serif;color:var(--gold2);background:transparent;border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:9px 22px;cursor:pointer;transition:.2s}
+.pfilter button:hover{border-color:var(--gold)}
+.pfilter button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border-color:transparent;font-weight:600}
+.pcard[hidden]{display:none}
+@media(max-width:600px){.pfilter{gap:6px}.pfilter button{padding:8px 14px;font-size:14px}}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
@@ -450,12 +456,15 @@ body:not(.xmas) .xmas-bar,body:not(.xmas) #snow{display:none}
 <section class="band promo" id="promociones">
   <div class="wrap">
     <div class="head">
-      <div><h2>Promo de lanzamiento</h2><p class="lead">Piezas en oro amarillo colombiano 18K. Escríbenos por WhatsApp para conocer precio y disponibilidad, y separar la tuya.</p></div>
+      <div><h2>Promo de lanzamiento</h2><p class="lead">Piezas en oro 18K colombiano e italiano. Escríbenos por WhatsApp para conocer precio y disponibilidad, y separar la tuya.</p></div>
     </div>
     <div class="perks">
       <div><b>Certificado y bolsa de lujo</b>Cada joya incluye certificado de garantía de por vida de oro 18K.</div>
       <div><b>Oro 18K garantizado</b>Oro amarillo colombiano, 100% garantizado.</div>
       <div><b>Hecha a tu gusto</b>Elaboramos el diseño y el color que desees.</div>
+    </div>
+    <div class="pfilter" role="tablist" aria-label="Filtrar por categoría">
+      <button type="button" class="on" data-f="todas">Todas</button><button type="button" data-f="pulseras">Pulseras</button><button type="button" data-f="cadenas">Cadenas</button><button type="button" data-f="anillos">Anillos</button>
     </div>
     <div class="pgrid" id="pgrid"></div>
   </div>
@@ -665,53 +674,61 @@ g.querySelectorAll('.ig-card').forEach(card=>{
 // ============ PROMOCIONES (orden del Word, sin precios) ============
 // Para editar: cambia nombre o descripción aquí. "op" son las opciones que se muestran como etiquetas.
 const promos=[
-  {img:['p01'],name:'Pulsera intercalada diamantada',desc:'22 balines diamantados de 5mm + 40 balines de 4mm + 2 balines de 3mm en las puntas.'},
-  {img:['p02'],name:'Pulsera negra intercalada',desc:'10 balines diamantados de 7mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
-  {img:['p03'],name:'Pulsera intercalada',desc:'7 balines diamantados de 6mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
-  {img:['p04'],name:'Pulseras intercaladas',desc:'Roja: 7 bolas diamantadas de 4mm + neoprenos + 2 punteras de 3mm. Negra: 7 balines diamantados de 5mm + neoprenos + 2 punteras de 3mm.',op:['Pulsera roja','Pulsera negra']},
-  {img:['p05'],name:'Pulsera de protección San Benito',desc:'Dije de San Benito + 24 bolas diamantadas de 4mm.'},
-  {img:['p06'],name:'Brazalete negro y anillo diamantado',desc:'Brazalete negro: 24 bolas diamantadas #3. Anillo diamantado: 7 bolas diamantadas de 3mm.',op:['Brazalete negro','Anillo diamantado']},
-  {img:['p07'],name:'Pulsera personalizada',desc:'En el color que desees. 1 balín diamantado de 8mm en el centro + 4 balines de 6mm alrededor + 2 punteras de 3mm.'},
-  {img:['p08'],name:'Colección de anillos diamantados',desc:'14 modelos tejidos con balines diamantados y dije de San Benito.',list:['Dije de San Benito + 10 balines de 4mm','27 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije de San Benito + 10 balines #5','8 balines de 4mm','10 balines de 4mm','Dije central de San Benito + 24 balines de 3mm','AGOTADO','Dije central de San Benito + 24 balines de 3mm','10 bolas diamantadas de 4mm','30 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije central de San Benito + 10 balines de 4mm','8 bolas diamantadas de 4mm']},
-  {img:['p09'],name:'Hilos de oro para compartir',desc:'Hilos con bola diamantada de 3mm o de 4mm.',op:['Bola de 3mm','Bola de 4mm','Una o dos unidades']},
-  {img:['p10'],name:'Pulsera negra diamantada',desc:'7 bolas diamantadas de 8mm + 2 punteras de 3mm.'},
-  {img:['p11'],name:'Pulsera negra San Benito',desc:'Dije central de San Benito + 6 bolas diamantadas de 7mm.'},
-  {img:['p12'],name:'Pulsera negra diamantada',desc:'12 bolas diamantadas de 6mm + 2 punteras de 3mm.'},
-  {img:['p13'],name:'Pulsera negra diamantada',desc:'6 bolas diamantadas de 7mm + 2 punteras de 3mm.'},
-  {img:['p14'],name:'Pulseras diamantadas',desc:'3 bolas diamantadas de 6mm + 4 bolas diamantadas #4.',op:['Una o dos unidades']},
-  {img:['p15'],name:'Pulsera diamantada',desc:'12 balines #6 + 24 balines #4 + 2 punteras de 3mm.'},
-  {img:['p16'],name:'Pulsera negra de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
-  {img:['p17'],name:'Pulsera roja de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
-  {img:['p18'],name:'Pulseras rojas para compartir',desc:'5 balines diamantados #5 intercalados con neopreno.',op:['Una o dos unidades']},
-  {img:['p19'],name:'Pulsera roja intercalada',desc:'12 balines diamantados #5 intercalados con neopreno + 2 punteras #3.'},
-  {img:['p20'],name:'Hilos de protección San Benito para compartir',desc:'Hilos con bola diamantada de 3mm y dije de San Benito.',op:['Una o dos unidades']},
-  {img:['p21','p21b'],name:'Anillo San Miguel Arcángel',desc:'21,8 g en oro 18K colombiano macizo.'},
-  {img:['p22'],name:'Anillo enredadera',desc:'Diseño exclusivo en enredadera. Se ajusta a la talla.'},
-  {img:['p23'],name:'Aretes en filigrana',desc:'Aretes en filigrana de oro 18K.'},
-  {img:['p25'],name:'Anillo con circón',desc:'Circón efecto diamante de alta calidad. El regalo perfecto para ti o tu persona favorita.'},
-  {img:['p26'],name:'Cadenas italianas',desc:'Varios modelos, grosores y largos. Pregunta por su disponibilidad.'},
-  {img:['p27'],name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.'},
-  {img:['n01'],name:'Pulsera intercalada con neoprenos',desc:'5 bolas diamantadas de 4mm intercaladas con neopreno. Varios colores.'},
-  {img:['n02'],name:'Pulsera del color de tu elección',desc:'9 bolas diamantadas de 3mm. Tejida en el color que prefieras.'},
-  {img:['n03'],name:'Pulseras familiares',desc:'Hilo rojo tejido con balines de oro 18K, para toda la familia.',op:['Balín de 3mm','Balín de 4mm'],promo:'Promo: 3 por $180.000'},
-  {img:['n04'],name:'Pulsera intercalada',desc:'5 bolas diamantadas intercaladas con neopreno.',op:['Bolas de 5mm','Bolas de 6mm']},
-  {img:['n05'],name:'Pulsera negra diamantada',desc:'9 bolas diamantadas de 5mm.'},
-  {img:['n06'],name:'Pulsera negra diamantada',desc:'5 bolas diamantadas de 6mm.'},
-  {img:['n07'],name:'Pulsera negra con bola central',desc:'Bola central de 8mm, 6 bolas diamantadas de 5mm alrededor y punteras de 3mm.'},
-  {img:['n08'],name:'Pulsera negra diamantada',desc:'3 bolas diamantadas de 6mm y 4 bolas de 5mm alrededor.'},
-  {img:['n09'],name:'Pulsera negra diamantada',desc:'13 balines diamantados de 5mm.'},
-  {img:['n10'],name:'Pulsera rosada San Benito',desc:'Dije de San Benito, 2 balines de 6mm, 2 balines de 5mm, balines de 4mm y 2 punteras de 3mm.'},
-  {img:['n11'],name:'Anillos tejidos',desc:'Escoge el diseño que más te guste: colores, tejidos y balines en oro 18K.'},
-  {img:['n12'],name:'Promo anillos tejidos',desc:'Anillos tejidos con balines diamantados en oro 18K.',promo:'Desde $85.000'},
-  {img:['n13'],name:'Pulsera roja diamantada',desc:'10 bolas diamantadas de 4mm.'},
-  {img:['n14'],name:'Pulsera diamantada',desc:'10 bolas diamantadas.',op:['Bolas de 5mm','Bolas de 6mm']},
-  {img:['n15'],name:'Pulsera diamantada',desc:'10 bolas diamantadas de 8mm.'}
+  {img:['p01'],cat:'pulseras',name:'Pulsera intercalada diamantada',desc:'22 balines diamantados de 5mm + 40 balines de 4mm + 2 balines de 3mm en las puntas.'},
+  {img:['p02'],cat:'pulseras',name:'Pulsera negra intercalada',desc:'10 balines diamantados de 7mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
+  {img:['p03'],cat:'pulseras',name:'Pulsera intercalada',desc:'7 balines diamantados de 6mm intercalados con neopreno. 2 balines de 3mm en las puntas.'},
+  {img:['p04'],cat:'pulseras',name:'Pulseras intercaladas',desc:'Roja: 7 bolas diamantadas de 4mm + neoprenos + 2 punteras de 3mm. Negra: 7 balines diamantados de 5mm + neoprenos + 2 punteras de 3mm.',op:['Pulsera roja','Pulsera negra']},
+  {img:['p05'],cat:'pulseras',name:'Pulsera de protección San Benito',desc:'Dije de San Benito + 24 bolas diamantadas de 4mm.'},
+  {img:['p06'],cat:'pulseras anillos',name:'Brazalete negro y anillo diamantado',desc:'Brazalete negro: 24 bolas diamantadas #3. Anillo diamantado: 7 bolas diamantadas de 3mm.',op:['Brazalete negro','Anillo diamantado']},
+  {img:['p07'],cat:'pulseras',name:'Pulsera personalizada',desc:'En el color que desees. 1 balín diamantado de 8mm en el centro + 4 balines de 6mm alrededor + 2 punteras de 3mm.'},
+  {img:['p08'],cat:'anillos',name:'Colección de anillos diamantados',desc:'14 modelos tejidos con balines diamantados y dije de San Benito.',list:['Dije de San Benito + 10 balines de 4mm','27 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije de San Benito + 10 balines #5','8 balines de 4mm','10 balines de 4mm','Dije central de San Benito + 24 balines de 3mm','AGOTADO','Dije central de San Benito + 24 balines de 3mm','10 bolas diamantadas de 4mm','30 bolas diamantadas de 3mm','Dije central de San Benito + 24 balines de 3mm','Dije central de San Benito + 10 balines de 4mm','8 bolas diamantadas de 4mm']},
+  {img:['p09'],cat:'pulseras',name:'Hilos de oro para compartir',desc:'Hilos con bola diamantada de 3mm o de 4mm.',op:['Bola de 3mm','Bola de 4mm','Una o dos unidades']},
+  {img:['p10'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'7 bolas diamantadas de 8mm + 2 punteras de 3mm.'},
+  {img:['p11'],cat:'pulseras',name:'Pulsera negra San Benito',desc:'Dije central de San Benito + 6 bolas diamantadas de 7mm.'},
+  {img:['p12'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'12 bolas diamantadas de 6mm + 2 punteras de 3mm.'},
+  {img:['p13'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'6 bolas diamantadas de 7mm + 2 punteras de 3mm.'},
+  {img:['p14'],cat:'pulseras',name:'Pulseras diamantadas',desc:'3 bolas diamantadas de 6mm + 4 bolas diamantadas #4.',op:['Una o dos unidades']},
+  {img:['p15'],cat:'pulseras',name:'Pulsera diamantada',desc:'12 balines #6 + 24 balines #4 + 2 punteras de 3mm.'},
+  {img:['p16'],cat:'pulseras',name:'Pulsera negra de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
+  {img:['p17'],cat:'pulseras',name:'Pulsera roja de protección San Benito',desc:'6 balines diamantados #4 + 2 punteras #3.'},
+  {img:['p18'],cat:'pulseras',name:'Pulseras rojas para compartir',desc:'5 balines diamantados #5 intercalados con neopreno.',op:['Una o dos unidades']},
+  {img:['p19'],cat:'pulseras',name:'Pulsera roja intercalada',desc:'12 balines diamantados #5 intercalados con neopreno + 2 punteras #3.'},
+  {img:['p20'],cat:'pulseras',name:'Hilos de protección San Benito para compartir',desc:'Hilos con bola diamantada de 3mm y dije de San Benito.',op:['Una o dos unidades']},
+  {img:['p21','p21b'],cat:'anillos',name:'Anillo San Miguel Arcángel',desc:'21,8 g en oro 18K colombiano macizo.'},
+  {img:['p22'],cat:'anillos',name:'Anillo enredadera',desc:'Diseño exclusivo en enredadera. Se ajusta a la talla.'},
+  {img:['p23'],cat:'aretes',name:'Aretes en filigrana',desc:'Aretes en filigrana de oro 18K.'},
+  {img:['p25'],cat:'anillos',name:'Anillo con circón',desc:'Circón efecto diamante de alta calidad. El regalo perfecto para ti o tu persona favorita.'},
+  {img:['p26'],cat:'cadenas',name:'Cadenas italianas',desc:'Varios modelos, grosores y largos. Pregunta por su disponibilidad.'},
+  {img:['p27'],cat:'cadenas',name:'Cadena + dije',desc:'En 45cm y 50cm. Pregunta su disponibilidad. El regalo perfecto para ti o tu persona favorita.'},
+  {img:['n01'],cat:'pulseras',name:'Pulsera intercalada con neoprenos',desc:'5 bolas diamantadas de 4mm intercaladas con neopreno. Varios colores.'},
+  {img:['n02'],cat:'pulseras',name:'Pulsera del color de tu elección',desc:'9 bolas diamantadas de 3mm. Tejida en el color que prefieras.'},
+  {img:['n03'],cat:'pulseras',name:'Pulseras familiares',desc:'Hilo rojo tejido con balines de oro 18K, para toda la familia.',op:['Balín de 3mm','Balín de 4mm'],promo:'Promo: 3 por $180.000'},
+  {img:['n04'],cat:'pulseras',name:'Pulsera intercalada',desc:'5 bolas diamantadas intercaladas con neopreno.',op:['Bolas de 5mm','Bolas de 6mm']},
+  {img:['n05'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'9 bolas diamantadas de 5mm.'},
+  {img:['n06'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'5 bolas diamantadas de 6mm.'},
+  {img:['n07'],cat:'pulseras',name:'Pulsera negra con bola central',desc:'Bola central de 8mm, 6 bolas diamantadas de 5mm alrededor y punteras de 3mm.'},
+  {img:['n08'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'3 bolas diamantadas de 6mm y 4 bolas de 5mm alrededor.'},
+  {img:['n09'],cat:'pulseras',name:'Pulsera negra diamantada',desc:'13 balines diamantados de 5mm.'},
+  {img:['n10'],cat:'pulseras',name:'Pulsera rosada San Benito',desc:'Dije de San Benito, 2 balines de 6mm, 2 balines de 5mm, balines de 4mm y 2 punteras de 3mm.'},
+  {img:['n11'],cat:'anillos',name:'Anillos tejidos',desc:'Escoge el diseño que más te guste: colores, tejidos y balines en oro 18K.'},
+  {img:['n12'],cat:'anillos',name:'Promo anillos tejidos',desc:'Anillos tejidos con balines diamantados en oro 18K.',promo:'Desde $85.000'},
+  {img:['n13'],cat:'pulseras',name:'Pulsera roja diamantada',desc:'10 bolas diamantadas de 4mm.'},
+  {img:['n14'],cat:'pulseras',name:'Pulsera diamantada',desc:'10 bolas diamantadas.',op:['Bolas de 5mm','Bolas de 6mm']},
+  {img:['n15'],cat:'pulseras',name:'Pulsera diamantada',desc:'10 bolas diamantadas de 8mm.'},
+  {img:['n16'],cat:'pulseras',name:'Pulsos cubanos italianos',desc:'Oro italiano 18K ley 750. Pesos disponibles: 1,05 g, 1,09 g, 1,10 g y 1,13 g.'},
+  {img:['n17'],cat:'cadenas',name:'Cadena cubana italiana',desc:'Oro italiano 18K ley 750, 60 cm. Pesos disponibles: de 3,08 g a 3,11 g.'},
+  {img:['n18'],cat:'cadenas',name:'Cadena china italiana',desc:'Oro italiano 18K ley 750, 60 cm. Pesos disponibles: 3,55 g, 3,57 g y 3,58 g.'},
+  {img:['n19'],cat:'cadenas',name:'Cadena lazo 60 cm',desc:'Oro italiano 18K ley 750, 60 cm. Pesos disponibles: 1,66 g y 3,72 g.'},
+  {img:['n20'],cat:'cadenas',name:'Cadena lazo 45 cm',desc:'Oro italiano 18K ley 750, 45 cm. Pesos disponibles: 1,37 g y 2,13 g.'},
+  {img:['n21'],cat:'cadenas',name:'Cadena china italiana',desc:'Oro italiano 18K ley 750, 60 cm. Pesos disponibles: 2,32 g y 9,22 g.'},
+  {img:['n22'],cat:'pulseras',name:'Pulso chino italiano',desc:'Oro italiano 18K ley 750.'},
+  {img:['n23'],cat:'pulseras',name:'Pulso tejido italiano',desc:'Oro italiano 18K ley 750. Tejido plano elegante.'}
 ];
 const pg=$('#pgrid');
 pg.innerHTML=promos.map((p,k)=>{
   const n=k+1;
   const msg=encodeURIComponent(`Hola Sant'Angelo, quiero precio y disponibilidad de: ${n}. ${p.name}`);
-  return `<article class="pcard">
+  return `<article class="pcard" data-cat="${p.cat}">
     <button class="pph" type="button" data-lb="${p.img[0]}" data-name="${p.name}"><img src="img/${p.img[0]}.jpg" alt="${p.name}" loading="lazy"><span class="pnum">${String(n).padStart(2,'0')}</span></button>
     ${p.img.length>1?`<div class="pthumbs">${p.img.map((im,j)=>`<button type="button" class="${j?'':'on'}" data-sw="${im}" aria-label="Ver foto ${j+1}"><img src="img/${im}.jpg" alt=""></button>`).join('')}</div>`:''}
     <div class="ptx"><h3>${p.name}</h3><p>${p.desc}</p>
@@ -721,6 +738,11 @@ pg.innerHTML=promos.map((p,k)=>{
     <div class="pcta"><a class="btn solid" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Pregunta precio por WhatsApp</a></div></div>
   </article>`;
 }).join('');
+document.querySelectorAll('.pfilter button').forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;document.querySelectorAll('.pfilter button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  pg.querySelectorAll('.pcard').forEach(c=>{c.hidden=!(f==='todas'||c.dataset.cat.split(' ').includes(f))});
+  const top=$('#promociones .pfilter').getBoundingClientRect().top;if(top<0)$('#promociones .pfilter').scrollIntoView({block:'start'});
+}));
 pg.addEventListener('click',e=>{
   const sw=e.target.closest('[data-sw]');
   if(sw){const c=sw.closest('.pcard'),ph=c.querySelector('.pph');ph.dataset.lb=sw.dataset.sw;ph.querySelector('img').src=`img/${sw.dataset.sw}.jpg`;c.querySelectorAll('[data-sw]').forEach(b=>b.classList.toggle('on',b===sw));return}
